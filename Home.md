@@ -12,21 +12,32 @@ Legacy cables from Ross-Tech (makers of VCDS) can most likely be used, but will 
 A USB—>serial adapter can be used with a (very) old serial KKL cable on more modern computers, but the adapter cable needs to have an FTDI controller chip, (as opposed to e.g., PL2303 chip).
 
 ## Vehicle Controllers (electronic modules):
-01 - Engine (ECU) - ? baud
-17 - Instruments (instrument cluster - speedometer, tachometer et al.) - ? baud
-46 - Comfort Module (CCM) - door locking, window operation - ? baud
-56 - Radio (stereo head unit) - ? baud
+
+* 01 - Engine (ECU) - ? baud
+* 17 - Instruments (instrument cluster - speedometer, tachometer et al.) - ? baud
+* 46 - Comfort Module (CCM) - door locking, window operation - ? baud
+* 56 - Radio (stereo head unit) - ? baud
 
 ## OBDII Cable Identification (?)
+
 ### Windows:
 In Device Manager, look under PORTS and take note of which COM port is being used by your KKL cable.
 
 ### Mac:
-Click the Apple menu top left of display, hold down OPTION and ABOUT THIS MAC will turn to SYSTEM INFORMATION - click that.
-Under HARDWARE, click USB, then find your cable in the DEVICE TREE (top window, right-hand side). Take note of serial number of your cable (eight-character number - e.g., A12JCDR4)
+- Click the Apple menu top left of display, 
+- hold down OPTION 
+- ABOUT THIS MAC will turn to SYSTEM INFORMATION - click that.
+- Under HARDWARE, 
+ - click USB, 
+ - then find your cable in the DEVICE TREE (top window, right-hand side). 
+ - Take note of serial number of your cable (eight-character number - e.g., A12JCDR4)
 
 ### Linux (ARM):
-I’ve got nothing here.
+
+Like on a Mac, you will have to take note of your serial number of your cable.
+Instructions to locate your serial number on linux are here:
+
+[Find FTDI cable serial number on Linux](https://github.com/gmenounos/kw1281test/wiki/Find-FTDI-cable-serial-number-on-linux)
 
 ## Installation
 ### Windows:
@@ -36,16 +47,30 @@ I’ve got nothing here.
 ### Linux:
 
 ## Vehicle Controllers (electronic modules):
-01 - Engine (ECU) - ? baud
-17 - Instruments (instrument cluster - speedometer, tachometer et al.) - ? baud
-46 - Comfort Module (CCM) - door locking, window operation - ? baud
-56 - Radio (stereo head unit) - ? baud
+
+* 01 - Engine (ECU) - ? baud
+* 17 - Instruments (instrument cluster - speedometer, tachometer et al.) - ? baud
+* 46 - Comfort Module (CCM) - door locking, window operation - ? baud
+* 56 - Radio (stereo head unit) - ? baud
 
 ## Usage
-**Windows**:  KW1281Test PORT BAUD ADDRESS COMMAND [args]
-**Mac**: KW1281Test SERIAL BAUD ADDRESS COMMAND [args]
-    (where SERIAL = serial number of cable, as determined from SYSTEM INFORMATION as described above)
-**Linux**: ??
+
+### Windows:
+```
+KW1281Test PORT BAUD ADDRESS COMMAND [args]
+```
+### Mac: 
+```
+KW1281Test SERIAL BAUD ADDRESS COMMAND [args]
+```
+(where SERIAL = serial number of cable, as determined from SYSTEM INFORMATION as described above)
+
+### Linux: 
+```
+kw1281test SERIAL BAUD ADDRESS COMMAND [args]
+```
+(where SERIAL = serial number of cable, as determined from the D2xx driver example "read" program)
+
 
 ## Parameters:
     PORT = COM1|COM2|etc.
