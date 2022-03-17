@@ -7,7 +7,9 @@ With this tool and a generic OBD2 scan tool (KKL), users can read and make modif
 
 ## OBDII Cable
 The interface cable needs to be a “dumb” serial—>KKL or USB—>KKL cable.
-Legacy cables from Ross-Tech (makers of VCDS) can most likely be used, but will require the installation of Virtual COM Port drivers. See https://www.ross-tech.com/vag-com/usb/virtual-com-port.php for details on how to do that.
+Legacy cables from Ross-Tech (makers of VCDS) can most likely be used but will require the installation of Virtual COM Port drivers. See https://www.ross-tech.com/vag-com/usb/virtual-com-port.php for details on how to do that.
+
+The cheap blue KKL cables usually use a CH340 chip. kw1281test only supports CH340 cables on Windows. Sometimes a small white driver CD is included with the cable but it's better to download the drivers. Here are installation instructions and download links for the CH340 drivers: https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all
 
 A USB—>serial adapter can be used with a (very) old serial KKL cable on more modern computers, but the adapter cable needs to have an FTDI controller chip, (as opposed to e.g., PL2303 chip).
 
