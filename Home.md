@@ -15,10 +15,17 @@ A USB—>serial adapter can be used with a (very) old serial KKL cable on more m
 
 ## Vehicle Controllers (electronic modules):
 
-* 01 - Engine (ECU) - ? baud
-* 17 - Instruments (instrument cluster - speedometer, tachometer et al.) - ? baud
-* 46 - Comfort Module (CCM) - door locking, window operation - ? baud
-* 56 - Radio (stereo head unit) - ? baud
+Here are some common module addresses:
+
+*  1 - Engine (ECU) - ? baud
+*  9 - Central Electric - ? baud
+* 15 - Airbag - 9600 baud
+* 17 - Instruments (instrument cluster - speedometer, tachometer et al.) - 10400 baud (usually), 9600 baud (sometimes)
+* 19 - CAN Gateway - ? baud
+* 35 - Central Locking - ? baud
+* 37 - Navigation - ? baud
+* 46 - Comfort Module (CCM) - door locking, window operation - 9600 baud
+* 56 - Radio (stereo head unit) - 9600 baud
 
 ## OBDII Cable Identification (?)
 
@@ -47,13 +54,6 @@ Instructions to locate your serial number on linux are here:
 ### Mac:
 
 ### Linux:
-
-## Vehicle Controllers (electronic modules):
-
-* 01 - Engine (ECU) - ? baud
-* 17 - Instruments (instrument cluster - speedometer, tachometer et al.) - ? baud
-* 46 - Comfort Module (CCM) - door locking, window operation - ? baud
-* 56 - Radio (stereo head unit) - ? baud
 
 ## Usage
 
