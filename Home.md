@@ -55,6 +55,32 @@ Instructions to locate your serial number on linux are here:
 
 ### Linux:
 
+Only cables with an FTDI chip are supported on Linux. This is due to the fact that, in order to initiate communication with an ECU, we first need to send the ECU address at a low baud rate of 5 bps, then process its response at the selected baud rate. On Linux, we have not yet found a way to do this through the standard serial API, which is why we need to use a vendor-specific driver.
+
+Ubuntu 22.04 (the same probably goes for other modern distributions) has drivers on board to access the FTDI device as a serial port (`/dev/ttyUSB0` for the first USB-to-serial adapter on Ubuntu, YMMV if you already have some other USB-to-serial adapter on your system and/or your distribution has a different naming convention). However, for the reasons described above, we need the vendor-specific driver.
+
+Download the [FTDI driver](https://ftdichip.com/drivers/d2xx-drivers/) for your processor architecture and follow the instructions in the archive to install it. Basically, the procedure is:
+
+* `sudo cp libftd2xx.* /usr/local/lib`
+* `sudo chmod 0755 /usr/local/lib/libftd2xx.so.1.4.27`
+* `sudo ln -sf /usr/local/lib/libftd2xx.so.1.4.27 /usr/local/lib/libftd2xx.so`
+If `kw1281test` then complains about `libftd2xx.so` not being found, try this:
+`sudo ln -sf /usr/local/lib/libftd2xx.so.1.4.27 /usr/lib/libftd2xx.so`
+
+(TODO prevent the kernel from loading the `ftdi_sio` module – as long as it is loaded, `libftd2xx` and thus `kw1281test` will not be able to access the interface.)
+
+When you run `kw1281test`, you will need to provide the serial number of your FTDI chip instead of a port number. Here’s how to find out the serial number:
+
+* Run `lsusb | grep FT` and look up the USB ID of your device.
+* Run `lsusb -v -d 0403:xxxx | grep iSerial` (replacing the USB ID of your device as reported in the previous step).
+
+If your kernel has a serial port driver for your device and loads it automatically, this will prevent `libftd2xx` and `kw1281test` from accessing the device. There are several ways to work around this, each with its own drawbacks; refer to the README that came with the driver for details.
+
+A simple workaround is to run the following each time you plug in the cable. You will need to do this every time you unplug the cable and plug it back in, and you will not be able to use other USB-to-serial adapters during that time.
+
+    sudo rmmod ftdi_sio
+    sudo rmmod usbserial
+
 ## Usage
 
 ### Windows:
@@ -71,7 +97,7 @@ KW1281Test SERIAL BAUD ADDRESS COMMAND [args]
 ```
 kw1281test SERIAL BAUD ADDRESS COMMAND [args]
 ```
-(where SERIAL = serial number of cable, as determined from the D2xx driver example "read" program)
+(where SERIAL = serial number of cable, as determined from `lsusb` as described above)
 
 
 ## Parameters:
