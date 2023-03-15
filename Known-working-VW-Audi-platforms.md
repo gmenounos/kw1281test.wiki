@@ -48,6 +48,9 @@ There is support for some **Bosch** and **Magneti Marelli** instrument clusters 
  - VW Sharan
  - SEAT Alhambra
 
+**8E**
+ - Audi A4 B7 (2004–2008)
+
 **8N**
  - Audi TT Mk1 (1998-2006)
 
@@ -63,6 +66,9 @@ These are not yet confirmed.
 
 **3D**
  - VW Phaeton (2003-2007 - Europe) (2004-2006 NAR)
+
+**3R**
+ - Seat Exeo (2008-2013)
 
 **3U**
  - B5 Škoda Superb (2001-2008 - Europe, RoW)
@@ -80,6 +86,15 @@ These are not yet confirmed.
 
 **6Y**
  - Škoda Fabia (1999-2007)
+
+**8D**
+ - Audi A4 B5 (1994-2001)
+
+**8E**
+ - Audi A4 B6 (2001–2006)
+
+**8H**
+ - Audi A4 B7 Cabriolet (2006–2009)
 
 **8L**
  - Audi A3 (1996-2003)
