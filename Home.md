@@ -5,6 +5,8 @@
 kw1281test is a command-line utility created by user @gmenounos at the TDIclub.com message board. Versions are available for Windows, Mac, and Linux.
 With this tool and a generic OBD2 scan tool (KKL), users can read and make modifications to various electronic control systems on numerous vehicles from VWAG (roughly translated as "Volkswagen Auto Group") for vehicles manufactured from approximately 1998 to 2010, depending on market and models.
 
+This tool can send the most common KW1281 commands. Support for KW2000 is currently limited to `DumpEeprom` and `DumpEdc15Eeprom`.
+
 ## OBDII Cable
 The interface cable needs to be a “dumb” serial—>KKL or USB—>KKL cable.
 Legacy cables from Ross-Tech (makers of VCDS) can most likely be used but will require the installation of Virtual COM Port drivers. See https://www.ross-tech.com/vag-com/usb/virtual-com-port.php for details on how to do that.
