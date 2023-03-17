@@ -9,7 +9,8 @@ There is support for some **Bosch** and **Magneti Marelli** instrument clusters 
 - This is not an exhaustive list, and is a work in progress.  
 - Year ranges will have a NAR (North America Region) bias.  Year ranges for other markets, if known, will be stated.
 - Years mentioned aren't definitive, the part numbers with the same 2-character platform codes are a better indicator
-
+- Different modules may use different protocols inside the same vehicle, thus only a subset of the modules in a given vehicle may work or available features may differ between modules. For example, the central electric module may use KW1281 while the radio uses KW2000.
+- Protocols may vary based on vehicle configuration, thus communicating with a specific module may work in one vehicle but not in another of the same model (or available features may differ). For example, while the Audi concert II radio uses KW1281, the RNS-E infotainment system uses KW2000, yet both were available in the same models.
 
 ### Terms:
 
