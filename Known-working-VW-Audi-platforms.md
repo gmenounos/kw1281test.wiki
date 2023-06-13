@@ -49,11 +49,10 @@ There is support for some **Bosch** and **Magneti Marelli** instrument clusters 
 
 **7H**
  - T5 VW Transporter (2003-2010) :
-   # Module 46 Windows Roll-Up (7H0959433B), address to modify :
-                  OLD     NEW
-     4361	  10	   2
-     4362	  10	   2
-     4363	  10	   2
+     - Confort Module 46 (7H0959433B) Windows Roll-Up, address to modify :
+        - 4361 : value from 10 to 2
+        - 4362 : value from 10 to 2
+        - 4363 : value from 10 to 2
 
 **7M**
  - VW Sharan
