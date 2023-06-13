@@ -45,6 +45,9 @@ There is support for some **Bosch** and **Magneti Marelli** instrument clusters 
  - T4 VW Transporter (1997-2004)
  - T4 VW Eurovan (1997-2003 - NAR)
 
+**7H**
+ - T5 VW Transporter (2005-2009) : Module 46 Windows Roll-Up
+
 **7M**
  - VW Sharan
  - SEAT Alhambra
