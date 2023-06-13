@@ -49,7 +49,7 @@ There is support for some **Bosch** and **Magneti Marelli** instrument clusters 
 
 **7H**
  - T5 VW Transporter (2003-2010) :
-     - Confort Module 46 (7H0959433B) Windows Roll-Up, address to modify :
+     - Confort Module 46 (7H0959433B) Windows Roll-Up with remote key, address to modify :
         - 4361 : value from 10 to 2
         - 4362 : value from 10 to 2
         - 4363 : value from 10 to 2
