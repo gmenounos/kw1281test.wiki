@@ -103,10 +103,11 @@ kw1281test SERIAL BAUD ADDRESS COMMAND [args]
 
 
 ## Parameters:
-    PORT = COM1|COM2|etc.
-    BAUD = 10400|9600|etc.
-    ADDRESS = The controller address, e.g. 1 (ECU), 17 (cluster), 46 (CCM), 56 (radio)
-    COMMAND - see the [Commands](https://github.com/gmenounos/kw1281test/wiki/Commands) summary page
+
+ PORT = COM1|COM2|etc.
+ BAUD = 10400|9600|etc.
+ ADDRESS = The controller address, e.g. 1 (ECU), 17 (cluster), 46 (CCM), 56 (radio)
+ COMMAND - see the [Commands](https://github.com/gmenounos/kw1281test/wiki/Commands) summary page
 
 ## Examples:
 Identify manufacturer / model of instrument cluster in your car:
