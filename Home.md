@@ -17,7 +17,7 @@ For Mac and Linux users, you will need a KKL cable with an FTDI controller chip.
 
 A USB—>serial adapter can be used with a (very) old serial KKL cable on more modern computers, but the adapter cable needs to have an FTDI controller chip, (as opposed to e.g., PL2303 chip).
 
-## Vehicle Controllers (electronic modules):
+## Vehicle Controllers (electronic modules)
 
 Here are some common module addresses:
 
@@ -31,12 +31,12 @@ Here are some common module addresses:
 * 46 - Comfort Module (CCM) - door locking, window operation - 9600 baud
 * 56 - Radio (stereo head unit) - 9600 baud
 
-## OBDII Cable Identification (?)
+## OBDII Cable Identification
 
-### Windows:
+### Windows
 In Device Manager, look under PORTS and take note of which COM port is being used by your KKL cable.
 
-### Mac:
+### Mac
 - Click the Apple menu top left of display, 
 - hold down OPTION 
 - ABOUT THIS MAC will turn to SYSTEM INFORMATION - click that.
@@ -45,7 +45,7 @@ In Device Manager, look under PORTS and take note of which COM port is being use
  - then find your cable in the DEVICE TREE (top window, right-hand side). 
  - Take note of serial number of your cable (eight-character number - e.g., A12JCDR4)
 
-### Linux (ARM):
+### Linux (ARM)
 
 Like on a Mac, you will have to take note of your serial number of your cable.
 Instructions to locate your serial number on linux are here:
@@ -53,9 +53,9 @@ Instructions to locate your serial number on linux are here:
 [Find FTDI cable serial number on Linux](https://github.com/gmenounos/kw1281test/wiki/Find-FTDI-cable-serial-number-on-linux)
 
 ## Installation
-### Windows:
+### Windows
 
-### Mac:
+### Mac
 
 To use kw1281test on Mac, you will need an [FTDI cable](https://github.com/gmenounos/kw1281test/wiki#obdii-cable) and you will need to [know it's serial number](https://github.com/gmenounos/kw1281test/wiki#mac). You'll also need to be running macOS 10.4 or higher.
 
@@ -74,7 +74,7 @@ The installation process works roughly as follows, but you may need to change th
 7. Copy the WinTypes include file: `sudo cp ~/Desktop/release/WinTypes.h /usr/local/include/WinTypes.h`
 8. Delete the `release` folder from your desktop
 
-### Linux:
+### Linux
 
 Only cables with an FTDI chip are supported on Linux. This is due to the fact that, in order to initiate communication with an ECU, we first need to send the ECU address at a low baud rate of 5 bps, then process its response at the selected baud rate. On Linux, we have not yet found a way to do this through the standard serial API, which is why we need to use a vendor-specific driver.
 
@@ -104,24 +104,24 @@ A simple workaround is to run the following each time you plug in the cable. You
 
 ## Usage
 
-### Windows:
+### Windows
 ```
 KW1281Test PORT BAUD ADDRESS COMMAND [args]
 ```
-### Mac: 
+### Mac
 ```
 KW1281Test SERIAL BAUD ADDRESS COMMAND [args]
 ```
 (where SERIAL = serial number of cable, as determined from SYSTEM INFORMATION as described above)
 
-### Linux: 
+### Linux
 ```
 kw1281test SERIAL BAUD ADDRESS COMMAND [args]
 ```
 (where SERIAL = serial number of cable, as determined from `lsusb` as described above)
 
 
-## Parameters:
+## Parameters
 
 `PORT = COM1|COM2|etc.`
 
@@ -131,12 +131,24 @@ kw1281test SERIAL BAUD ADDRESS COMMAND [args]
 
 `COMMAND` - see the [Commands](https://github.com/gmenounos/kw1281test/wiki/Commands) summary page
 
-## Examples:
-Identify manufacturer / model of instrument cluster in your car:
-**### Windows with COM4:**###
+## Examples
+### Identify manufacturer/model of instrument cluster in your car
+#### Windows with COM4:
+`KW1281Test COM4 10400 17 ReadIdent`
 
-KW1281Test COM4 10400 17 ReadIdent
+#### Mac with cable serial #12345678:
+`./kw1281test 12345678 10400 17 ReadIdent`
 
-**### Mac with cable serial # **### A12JCDR4**### :**###
+### Retrieve vehicle SKC
+#### Windows with COM4:
+`KW1281Test COM4 10400 17 GetSKC`
 
-KW1281Test A12JCDR4 10400 17 ReadIdent
+#### Mac with cable serial #12345678:
+`./kw1281test 12345678 10400 17 GetSKC`
+
+### Adapt two keys to an Immo3 car with SKC 01111
+#### Windows with COM4:
+`KW1281Test COM4 10400 17 AdaptationSave 21 2 01111`
+
+#### Mac with cable serial #12345678:
+`./kw1281test 12345678 10400 17 AdaptationSave 21 2 01111`
