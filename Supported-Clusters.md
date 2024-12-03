@@ -1,4 +1,4 @@
-For support check VIN 7th, 8th digit. Example: wauzzz4B than it's: Audi A6 4B
+For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 
 | Make/Model | Part Num    | Cluster     | Notes |
 | ---------- | ----------- | ----------- | ----- |
@@ -49,8 +49,8 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B than it's: Audi A6 4B
 | VW Polo 9N | 6Q0 920 xxx | VDO |
 | VW Polo 9N | 6QS 920 xxx | VDO |
 | VW Lupo 6E | 6E0 920 xxx | Bosch Motometer M00 |
-| VW T4 7D | 7D0 919 xxx | VDO | Dashboard with green backlight no diag function, only dashboard with blue backlight supported. |
-| VW T4 7D | 7D0 920 xxx | VDO | Dashboard with green backlight no diag function, only dashboard with blue backlight supported. |
+| VW T4 7D | 7D0 919 xxx | VDO | [Notes](#VW-T4-7D) |
+| VW T4 7D | 7D0 920 xxx | VDO | [Notes](#VW-T4-7D) |
 | VW T5 7H | 7H0 920 xxx | VDO |
 | VW T5 7H | 7H5 920 xxx | VDO |
 | VW Sharan 7M | 7M0 920 xxx | VDO |
@@ -60,3 +60,6 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B than it's: Audi A6 4B
 | VW Beetle 1C | 1C0 920 xxx | Marelli M73 |
 |              |             |             | Ford |
 | Ford Galaxy 7M | 7M0 920 xxx | VDO |
+
+## VW T4 7D
+Dashboard with green backlight no diag function, only dashboard with blue backlight supported.
