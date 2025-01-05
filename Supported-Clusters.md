@@ -38,6 +38,7 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | Seat Toledo 1M | 1M0 920 xxx | VDO  |
 | Seat Toledo 1M | 1M1 920 xxx | VDO  |
 | &#xfeff;   |
+| VW Fox 5Z  | 5Z0 920 xxx | Marelli | [Not supported](https://github.com/gmenounos/kw1281test/issues/101)
 | VW Golf 1J | 1J0 919 xxx | VDO  |			
 | VW Golf 1J | 1J0 920 xxx | VDO  |
 | VW Golf 1J | 1J0 920 xxx | Motometer BOO |
