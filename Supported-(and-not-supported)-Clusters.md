@@ -38,6 +38,9 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | Seat Toledo 1M | 1M0 920 xxx | VDO  |
 | Seat Toledo 1M | 1M1 920 xxx | VDO  |
 | &#xfeff;   |
+| VW Beetle 1C | 1C0 919 xxx | Marelli M73 |
+| VW Beetle 1C | 1C0 920 xxx | Marelli M73 |
+| VW Beetle 1C | 1C0 920 801J | M73 V04 | Not supported
 | VW Fox 5Z  | 5Z0 920 xxx | Marelli | [Not supported](https://github.com/gmenounos/kw1281test/issues/101)
 | VW Golf 1J | 1J0 919 xxx | VDO  |			
 | VW Golf 1J | 1J0 920 xxx | VDO  |
@@ -58,8 +61,6 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | VW Sharan 7M | 7M0 920 xxx | VDO |
 | VW Sharan 7M | 7M3 920 xxx | VDO |
 | VW Sharan 7M | 7M5 920 xxx | VDO |
-| VW Beetle 1C | 1C0 919 xxx | Marelli M73 |
-| VW Beetle 1C | 1C0 920 xxx | Marelli M73 |
 | &#xfeff;   |
 | Ford Galaxy 7M | 7M0 920 xxx | VDO |
 
