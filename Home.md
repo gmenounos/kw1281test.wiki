@@ -67,10 +67,10 @@ The installation process works roughly as follows, but you may need to change th
 1. Open a Terminal window
 2. If the `/usr/local/lib` directory does not exist, create it: `sudo mkdir /usr/local/lib`
 3. If the `/usr/local/include` directory does not exist, create it: `sudo mkdir /usr/local/include`
-4. Copy the dylib file to `/usr/local/lib`: `sudo cp ~/Desktop/release/build/libftd2xx.1.4.24.dylib /usr/local/lib/libftd2xx.1.4.24.dylib`
-5. Make a symbolic link: `sudo ln -sf /usr/local/lib/libftd2xx.1.4.24.dylib /usr/local/lib/libftd2xx.dylib`
-6. Copy the D2XX include file: `sudo cp ~/Desktop/release/ftd2xx.h /usr/local/include/ftd2xx.h`
-7. Copy the WinTypes include file: `sudo cp ~/Desktop/release/WinTypes.h /usr/local/include/WinTypes.h`
+4. Copy the dylib file to `/usr/local/lib`: `sudo cp ~/Desktop/release/build/libftd2xx.1.4.30.dylib /usr/local/lib/`
+5. Make a symbolic link: `sudo ln -sf /usr/local/lib/libftd2xx.1.4.30.dylib /usr/local/lib/libftd2xx.dylib`
+6. Copy the D2XX include file: `sudo cp ~/Desktop/release/ftd2xx.h /usr/local/include/`
+7. Copy the WinTypes include file: `sudo cp ~/Desktop/release/WinTypes.h /usr/local/include/`
 8. Delete the `release` folder from your desktop
 
 ### Linux
