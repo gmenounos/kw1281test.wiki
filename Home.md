@@ -72,6 +72,7 @@ The installation process works roughly as follows, but you may need to change th
 6. Copy the D2XX include file: `sudo cp ~/Desktop/release/ftd2xx.h /usr/local/include/`
 7. Copy the WinTypes include file: `sudo cp ~/Desktop/release/WinTypes.h /usr/local/include/`
 8. Delete the `release` folder from your desktop
+9. If you get an "Unable to load shared library 'libftd2xx.dylib'" error when running kw1281test, you may also need to update the dynamic library search path to include /usr/local/bin: `export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib`
 
 ### Linux
 
