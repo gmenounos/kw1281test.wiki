@@ -12,7 +12,7 @@ Legacy cables from Ross-Tech (makers of VCDS) can most likely be used but will r
 
 The cheap blue KKL cables (Example: https://www.amazon.com/gp/product/B00K6498D0) usually use a CH340 chip. kw1281test only supports CH340 cables on Windows. Sometimes a small white driver CD is included with the cable but it's better to download the drivers. Here are installation instructions and download links for the CH340 drivers: https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all
 
-For Mac and Linux users, you will need a KKL cable with an FTDI controller chip. While less common than the CH340 cables, there are cheap examples available (e.g., https://www.amazon.com/dp/B0BFDYC4SK). FTDI drivers and instructions can be found here: https://ftdichip.com/drivers/d2xx-drivers/
+For Mac and Linux users, you will need a KKL cable with an FTDI controller chip. While less common than the CH340 cables, there are cheap examples available (e.g., https://www.amazon.com/Washinglee-Diagnostic-Cable-FT232RL-Supports/dp/B0BZCC9FTL). FTDI drivers and instructions can be found here: https://ftdichip.com/drivers/d2xx-drivers/
 
 A USB—>serial adapter can be used with a (very) old serial KKL cable on more modern computers, but the adapter cable needs to have an FTDI controller chip, (as opposed to e.g., PL2303 chip).
 
