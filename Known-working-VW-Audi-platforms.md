@@ -59,6 +59,7 @@ There is support for some **Bosch** and **Magneti Marelli** instrument clusters 
  - SEAT Alhambra
 
 **8E**
+ - Audi A4 B6 (2001–2006)
  - Audi A4 B7 (2004–2008)
 
 **8N**
@@ -99,9 +100,6 @@ These are not yet confirmed.
 
 **8D**
  - Audi A4 B5 (1994-2001)
-
-**8E**
- - Audi A4 B6 (2001–2006)
 
 **8H**
  - Audi A4 B7 Cabriolet (2006–2009)
