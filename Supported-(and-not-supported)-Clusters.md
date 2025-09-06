@@ -49,7 +49,7 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | VW Golf 1J | 1J5 920 xxx | VDO  |
 | VW Passat 3B | 3B0 919 xxx | VDO  |
 | VW Passat 3B | 3B0 920 xxx | VDO  |
-| VW Polo 6N | 6N0 920 xxx | VDO  |
+| VW Polo 6N | 6N0 920 xxx | VDO  | Support unless car has a 6X0953257 immobilizer box
 | VW Polo 9N | 6Q0 920 xxx | VDO |
 | VW Polo 9N | 6Q0 920 xxx | Marelli AGD | Not supported
 | VW Polo 9N | 6QS 920 xxx | VDO |
