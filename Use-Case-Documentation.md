@@ -267,6 +267,12 @@ kw1281test COMx 10400 17 Reset
 ```
 Always reset (or fully power-cycle) the cluster afterward so it picks up the change — some option changes don't take effect until the connector is unplugged and reconnected, even after `Reset`.
 
+**Extracting your own patch region from a donor dump:** if you want to pull just a specific address range out of a full EEPROM dump (e.g. to create a shareable patch file), remember `LENGTH` is inclusive of both endpoints — i.e. `LENGTH = end_address - start_address + 1`, not just the raw difference:
+```
+kw1281test COMx 10400 17 DumpEeprom 0x4F4 0x1A0 NeedleSweep_VWK501MH_00A4.bin
+```
+(Here, copying from `0x4F4` to `0x693` inclusive means length `0x693 - 0x4F4 + 1 = 0x1A0`, not `0x19E`.)
+
 ### 5.3 Calibrate / re-zero cluster needles
 ```
 kw1281test COMx 9600 17 ActuatorTest
@@ -279,9 +285,15 @@ kw1281test COMx 10400 17 WriteEeprom 1047 107
 ```
 (equivalently `0x0417`/`0x6B` in hex — use one notation consistently to avoid mixing them up.)
 
----
-
-## 6. VIN correction and ECU pairing
+### 5.5 Take the speedometer's speed signal from ABS/CAN data instead of a transmission sensor
+Useful when swapping to a transmission that has no vehicle-speed sensor (e.g. an 02J→02S swap, where the 02S doesn't provide a speed signal the cluster can read directly) — recode the cluster to instead take vehicle speed from the ABS data already present on the CAN bus:
+```
+kw1281test COMx 10400 17 ReadSoftwareVersion    REM confirm you have a VDO VWK501 or VWK503 cluster
+kw1281test COMx 10400 17 ReadEeprom 0x65        REM check the current value (typically 0x80)
+kw1281test COMx 10400 17 WriteEeprom 0x65 0x81  REM switch the speed source to ABS/CAN
+kw1281test COMx 10400 17 ReadEeprom 0x65        REM confirm the write took (should now read 0x81)
+```
+Verify the speedometer works correctly with no transmission speed-sensor signal present. If `0x81` doesn't produce a working speedometer, try `0x82` instead and re-test — the exact value can vary by cluster software version, so confirm with a `ReadSoftwareVersion` first and adjust if the first attempt doesn't work.
 
 ### 6.1 Correct a wrong VIN and re-pair the ECU to the cluster
 Full procedure for a salvage-yard ECU and/or cluster still carrying a donor car's VIN (Immo3):
