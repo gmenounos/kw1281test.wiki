@@ -1,5 +1,7 @@
 # KW1281Test — Use Case Guide
 
+> **Disclaimer:** This documentation was written by Anthropic's Claude AI on September 19, 2026, based on a review of community forum discussion. It may contain omissions or errors — verify anything safety- or cost-relevant against your own testing before relying on it.
+
 This is a task-oriented companion to [COMMANDS.md](https://github.com/gmenounos/kw1281test/blob/master/COMMANDS.md), the authoritative syntax reference for **kw1281test**. Where COMMANDS.md tells you what each command does, this guide shows real, worked examples of the jobs people actually use the tool for — extracted from years of community troubleshooting on the [TDIClub kw1281test thread](https://forums.tdiclub.com/index.php?threads/kw1281test-a-free-vds-pro-vagtacho-alternative.509151/).
 
 All examples below reflect the tool's **current** command set and syntax. Remember that the `ADDRESS` argument is always parsed as **hex** (so `46` means controller address `0x46`, not decimal 46 — see COMMANDS.md's [Controller address](https://github.com/gmenounos/kw1281test/blob/master/COMMANDS.md#controller-address) table), and that `START`/`LENGTH`/`ADDRESS` (memory)/`VALUE` arguments accept decimal, `0x…`, or `$…` interchangeably.
@@ -175,6 +177,8 @@ A value reverting after `AdaptationTest` (rather than staying set) is expected �
 
 CCM address and bit layout differ by part number family — always confirm which family you have (via `ReadIdent`) before writing.
 
+> 📖 **Extended address reference:** the [VDS_pro Resource thread (TDIClub)](https://forums.tdiclub.com/index.php?threads/vds_pro-resource-thead-only.161339/) maintains a much more extensive, community-compiled list of CCM addresses for the window-fob mod across many additional car/CCM variants than are practical to reproduce here — worth checking if your specific car isn't covered by the general 1C0/1J0 maps below. It also documents an important exception: on older (MK3-era) cars, the bit that controls remote window operation doesn't work the same way as the "clear bit 3" pattern described below for MK4-era 1C0/1J0 CCMs — see that thread for the MK3-specific procedure.
+
 ### 4.1 Enable window roll-up/down via key fob — 1C0 CCM
 Read the current value at all three redundant copies, clear bit 3, write it back to all three:
 ```
@@ -186,7 +190,7 @@ kw1281test COMx 9600 46 WriteEeprom 04361 130
 kw1281test COMx 9600 46 WriteEeprom 04362 130
 kw1281test COMx 9600 46 WriteEeprom 04363 130
 ```
-(130 assumes a starting value of 138 with bit 3 cleared — always read your actual value first, since the correct target value depends on what other options are already coded.)
+(130 assumes a starting value of 138 with bit 3 cleared — always read your actual value first, since the correct target value depends on what other options are already coded.) This bit-3 pattern applies to MK4-era 1C0/1J0 CCMs; see the note above for older MK3-era cars.
 
 ### 4.2 Full 1C0 CCM config-byte address map
 7 config bytes, each stored redundantly at 3 addresses:
@@ -220,7 +224,22 @@ kw1281test COMx 9600 46 DumpEeprom 04280 18
 ```
 Example: enabling "unlock hatch with doors" on a 1J0 CCM means clearing bit 7 at addresses `04280`/`04286`/`04292` — always verify against your own read-back rather than assuming a value from another car's CCM.
 
-### 4.4 Dump a CCM's window-motor EEPROMs
+### 4.4 Wagon: unlock the hatch (with no auto-relock timeout) whenever the car is unlocked — MK4 Passat/Jetta wagon only
+Stock wagon behavior: the hatch stays locked even when the rest of the car is unlocked, unless explicitly unlocked via the remote's dedicated hatch button or by pulling up the switch in the driver's door — and even then, it re-locks itself after about a minute if not opened.
+
+To change this so the hatch simply unlocks (with no timeout) whenever the car is unlocked, and re-locks when the car is locked, use the same procedure as the window-fob mod (§4.1) but **set bit 0** instead of clearing bit 3:
+```
+kw1281test COMx 9600 46 ReadEeprom 04361
+kw1281test COMx 9600 46 ReadEeprom 04362
+kw1281test COMx 9600 46 ReadEeprom 04363
+
+kw1281test COMx 9600 46 WriteEeprom 04361 <value with bit 0 set>
+kw1281test COMx 9600 46 WriteEeprom 04362 <value with bit 0 set>
+kw1281test COMx 9600 46 WriteEeprom 04363 <value with bit 0 set>
+```
+This mod is specific to MK4 Passat and Jetta wagons — it relies on hatch-lock wiring/logic that other body styles don't have.
+
+### 4.5 Dump a CCM's window-motor EEPROMs
 Each window regulator motor on a 1C0-family CCM has its own EEPROM, addressable through the CCM at different offsets:
 ```
 kw1281test COMx 9600 46 DumpEeprom 4096 512    REM CCM itself
@@ -230,7 +249,7 @@ kw1281test COMx 9600 46 DumpEeprom 16384 512   REM rear-left window motor
 kw1281test COMx 9600 46 DumpEeprom 20480 512   REM rear-right window motor
 ```
 
-### 4.5 Comfort windows on a VW Sharan/Alhambra Central Electrics module
+### 4.6 Comfort windows on a VW Sharan/Alhambra Central Electrics module
 This module answers at address `09`, not `46`:
 ```
 kw1281test COMx 10400 09 ReadEeprom 61003
@@ -238,7 +257,7 @@ kw1281test COMx 10400 09 WriteEeprom 61003 <newvalue>
 ```
 If `ReadEeprom` fails against this module but you know the target value from documentation, `WriteEeprom` to the same address has been reported to work anyway.
 
-### 4.6 Retrofit a Beetle central-locking module into a manual-window car
+### 4.7 Retrofit a Beetle central-locking module into a manual-window car
 A car whose factory setup uses a plain central-locking module (rather than a full CCM) can accept a donor Beetle central-locking module (e.g. part `1C0962258AB`) for remote locking, at address `35`:
 ```
 kw1281test COMx 9600 35 ReadEeprom 04361
