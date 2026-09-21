@@ -533,6 +533,18 @@ supported" message. A cluster dump uses the VDO seed/key path and reads in 16-by
 blocks; CCM-family dumps read in 8-byte blocks. If any block can't be read it is
 zero-filled and a warning is printed.
 
+**VW51/VW61/1C0909601 airbag controllers only:** Logical→physical mapping: logical 0  maps
+to physical 0x0800 (VW51/1C0909601) or 0x0D00 (VW61). Default filename is
+Airbag_{addr}_eeprom_{start}_{length}.bin
+
+```
+KW1281Test PORT BAUD ADDRESS DumpEeprom [FILENAME]
+```
+
+Only supported for VW51, VW61 and 1C0909601 airbag controllers. Dumps the whole EEPROM
+from address 0, size auto-detected (VW51 = 512 Bytes, VW61 = 768 Bytes, 1C0909601 = 784 Bytes,
+the last unconfirmed).
+
 #### `DumpRom`
 
 ```
