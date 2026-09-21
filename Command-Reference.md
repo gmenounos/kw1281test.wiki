@@ -259,7 +259,7 @@ KW1281Test PORT BAUD 25 GetSKC      # immobilizer box
 KW1281Test PORT BAUD 1  GetSKC      # engine ECU
 ```
 
-Reads and prints the **Super Key Code (SKC)** — the 5-digit immobilizer code
+Reads and prints the **Secret Key Code (SKC)** — the 5-digit immobilizer code
 needed to adapt new keys. Only supported for clusters (`0x17`), immobilizer
 boxes (`0x25`) and engine ECUs (`0x01`); any other address is rejected with a
 message.
@@ -527,7 +527,7 @@ KW1281Test PORT BAUD ADDRESS DumpEeprom START LENGTH [FILENAME]
 
 Dumps `LENGTH` bytes of EEPROM starting at `START` to `FILENAME` (default name
 derived from the module identification + start address, e.g.
-`…_0x0000_eeprom.bin`). Only supported for **cluster**, **CCM**, **central
+`…_0x0000_eeprom.bin`). Only supported for **cluster**, **airbag**, **CCM**, **central
 locking** and **central electric** addresses; other addresses print a "not
 supported" message. A cluster dump uses the VDO seed/key path and reads in 16-byte
 blocks; CCM-family dumps read in 8-byte blocks. If any block can't be read it is
@@ -682,7 +682,7 @@ KW1281Test PORT BAUD ADDRESS LoadEeprom START FILENAME
 ```
 
 Loads a binary file into EEPROM starting at `START`. Only supported for cluster,
-CCM, central locking and central electric. It unlocks the module, reads
+airbag, CCM, central locking and central electric. It unlocks the module, reads
 `FILENAME` from disk, and writes it in 16-byte blocks (cluster) or 8-byte blocks
 (CCM-family), verifying each block. If `FILENAME` does not exist it aborts. This
 is how you restore a previously dumped EEPROM.
@@ -767,7 +767,7 @@ typical flow is: `GetSKC` → if it reports "not in New mode", `ToggleRB4Mode` �
 ## Safety notes
 
 - **Wiring / power:** ignition on (or the module's power supply active) and a
-  working, correctly-drilled KKL cable are prerequisites for every command.
+  working KKL cable are prerequisites for every command.
 - **Wakeup retries:** if the module doesn't wake, the tool retries 3 times and,
   on failure, reminds you to check the cable, drivers, ignition, address and
   baud rate.
