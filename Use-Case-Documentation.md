@@ -66,7 +66,7 @@ kw1281test COMx 10400 17 LoadEeprom 0 backup.bin
 
 ## 2. Getting the immobilizer SKC
 
-The SKC (Super Key Code) is the 5-digit immobilizer code needed to adapt keys. `GetSKC` is the modern, recommended way to retrieve it and works differently depending on what `ReadIdent` reports the module as — but the manual fallback methods below remain useful when a specific cluster revision isn't recognized.
+The SKC (Secret Key Code) is the 5-digit immobilizer code needed to adapt keys. `GetSKC` is the modern, recommended way to retrieve it and works differently depending on what `ReadIdent` reports the module as — but the manual fallback methods below remain useful when a specific cluster revision isn't recognized.
 
 ### 2.1 Quick path (most VDO, Marelli, RB8, Motometer BOO clusters, and ECUs)
 ```
