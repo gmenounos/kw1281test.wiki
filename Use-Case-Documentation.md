@@ -2,9 +2,9 @@
 
 > **Disclaimer:** This documentation was written by Anthropic's Claude AI on September 19, 2026, based on a review of community forum discussion. It may contain omissions or errors — verify anything safety- or cost-relevant against your own testing before relying on it.
 
-This is a task-oriented companion to [COMMANDS.md](https://github.com/gmenounos/kw1281test/blob/master/COMMANDS.md), the authoritative syntax reference for **kw1281test**. Where COMMANDS.md tells you what each command does, this guide shows real, worked examples of the jobs people actually use the tool for — extracted from years of community troubleshooting on the [TDIClub kw1281test thread](https://forums.tdiclub.com/index.php?threads/kw1281test-a-free-vds-pro-vagtacho-alternative.509151/).
+This is a task-oriented companion to the [Command Reference](https://github.com/gmenounos/kw1281test/wiki/Command-Reference) wiki page, the authoritative syntax reference for **kw1281test**. Where the Command Reference tells you what each command does, this guide shows real, worked examples of the jobs people actually use the tool for — extracted from years of community troubleshooting on the [TDIClub kw1281test thread](https://forums.tdiclub.com/index.php?threads/kw1281test-a-free-vds-pro-vagtacho-alternative.509151/).
 
-All examples below reflect the tool's **current** command set and syntax. Remember that the `ADDRESS` argument is always parsed as **hex** (so `46` means controller address `0x46`, not decimal 46 — see COMMANDS.md's [Controller address](https://github.com/gmenounos/kw1281test/blob/master/COMMANDS.md#controller-address) table), and that `START`/`LENGTH`/`ADDRESS` (memory)/`VALUE` arguments accept decimal, `0x…`, or `$…` interchangeably.
+All examples below reflect the tool's **current** command set and syntax. Remember that the `ADDRESS` argument is always parsed as **hex** (so `46` means controller address `0x46`, not decimal 46 — see the Command Reference's [Controller address](https://github.com/gmenounos/kw1281test/wiki/Command-Reference#controller-address) table), and that `START`/`LENGTH`/`ADDRESS` (memory)/`VALUE` arguments accept decimal, `0x…`, or `$…` interchangeably.
 
 > ⚠️ Anything that writes to a module (`WriteEeprom`, `LoadEeprom`, `AdaptationSave`, `SetSoftwareCoding`, `WriteEdc15Eeprom`, `WriteRAM`) can disable a feature, break a key/immobilizer pairing, or leave a module non-functional if interrupted or given a wrong value. **Always dump the affected range first** so you have a backup, and never interrupt a write mid-way (battery disconnect is usually the only recovery).
 
@@ -44,7 +44,7 @@ If `GetSKC` against `17` fails with "Unable to find Immobilizer ID in cluster du
 ### 1.3 Cable and driver setup
 - A cheap USB→KKL cable works fine on Windows with either an FTDI or CH340 chipset. **On macOS/Linux you need an FTDI-chipped cable** — CH340's timing isn't precise enough for the 5-baud wakeup handshake kw1281test relies on.
 - A genuine Ross-Tech VCDS cable (older HEX-CAN/HEX-USB/serial) can be used if switched into **Virtual COM Port (VCP) mode** via Ross-Tech's own driver utility. HEX-NET and HEX-V2 do **not** support this and cannot be used with kw1281test.
-- On macOS/Linux, the `PORT` argument isn't `COMx` — it's the FTDI cable's serial number (see COMMANDS.md's [Ports and cables](https://github.com/gmenounos/kw1281test/blob/master/COMMANDS.md#ports-and-cables) section), e.g.:
+- On macOS/Linux, the `PORT` argument isn't `COMx` — it's the FTDI cable's serial number (see the Command Reference's [Ports and cables](https://github.com/gmenounos/kw1281test/wiki/Command-Reference#ports-and-cables) section), e.g.:
   ```
   ./kw1281test AB5P37BA 10400 17 ReadIdent
   ```
@@ -66,7 +66,7 @@ kw1281test COMx 10400 17 LoadEeprom 0 backup.bin
 
 ## 2. Getting the immobilizer SKC
 
-The SKC (Secret Key Code) is the 5-digit immobilizer code needed to adapt keys. `GetSKC` is the modern, recommended way to retrieve it and works differently depending on what `ReadIdent` reports the module as — but the manual fallback methods below remain useful when a specific cluster revision isn't recognized.
+The SKC (Super Key Code) is the 5-digit immobilizer code needed to adapt keys. `GetSKC` is the modern, recommended way to retrieve it and works differently depending on what `ReadIdent` reports the module as — but the manual fallback methods below remain useful when a specific cluster revision isn't recognized.
 
 ### 2.1 Quick path (most VDO, Marelli, RB8, Motometer BOO clusters, and ECUs)
 ```
@@ -113,7 +113,10 @@ kw1281test COMx 10400 17 DumpRBxMem 66560 1024
 These clusters are picky about parameters — using any address/length other than the values shown can lock the cluster up until you disconnect the battery or unplug it.
 
 ### 2.6 SKC from a Magneti Marelli cluster (Beetle / Audi TT)
-Try `GetSKC` first (§2.1). If it reports the cluster as unrecognized, dump the EEPROM manually — the correct start address/length depends on the cluster generation, so try both:
+```
+kw1281test COMx 10400 17 GetSKC
+```
+`GetSKC` recognizes Marelli (M73) clusters directly and computes the SKC from an internal EEPROM dump — try this first for any Beetle or Audi TT cluster. If it reports the cluster as unrecognized, fall back to a manual dump — the correct start address/length depends on the cluster generation, so try both:
 ```
 kw1281test COMx 9600 17 DumpMarelliMem 3072 1024     REM earlier Immo2-era Marelli clusters
 kw1281test COMx 9600 17 DumpMarelliMem 14336 2048    REM later Immo3-era Marelli clusters
@@ -367,6 +370,13 @@ kw1281test COMx 9600 1 BasicSetting 60
 ```
 Channel 60 runs the throttle body alignment basic-setting routine; let it run for about 30 seconds before quitting.
 
+### 7.3 Dump a VW airbag controller's EEPROM
+For VW51, VW61, or `1C0909601` airbag controllers, a shorthand form of `DumpEeprom` dumps the whole EEPROM with the size auto-detected per controller type — no need to know the start address or length yourself:
+```
+kw1281test COMx 9600 15 DumpEeprom airbag.bin
+```
+(EEPROM sizes: VW51 = 512 bytes, VW61 = 768 bytes, `1C0909601` = 784 bytes, the last one unconfirmed as of this writing.) This is read-only guidance — a companion `ClearCrashData` command exists in the source but is currently disabled by the maintainer after it caused memory corruption on a VW51 controller, so don't expect it to be available yet.
+
 ---
 
 ## 8. Radio SAFE codes
@@ -426,7 +436,7 @@ kw1281test COMx 10400 17 GetSKC
 ```
 
 ### 10.6 GUI wrappers exist but are unofficial
-Community members have built third-party graphical front-ends that call the same underlying executable and wrap common `ReadEeprom`/`WriteEeprom`/`DumpEeprom`/`LoadEeprom` operations behind buttons. These are independent projects — the command-line tool and [COMMANDS.md](https://github.com/gmenounos/kw1281test/blob/master/COMMANDS.md) remain the authoritative reference for available functionality.
+Community members have built third-party graphical front-ends that call the same underlying executable and wrap common `ReadEeprom`/`WriteEeprom`/`DumpEeprom`/`LoadEeprom` operations behind buttons. These are independent projects — the command-line tool and the [Command Reference](https://github.com/gmenounos/kw1281test/wiki/Command-Reference) remain the authoritative reference for available functionality.
 
 ---
 
