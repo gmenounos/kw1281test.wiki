@@ -120,19 +120,19 @@ KW1281Test.exe COM4  9600 1 ReadIdent      # 1  (hex) = 0x01 = engine ECU
 
 Known controller addresses used in the code:
 
-| Hex | Decimal | Module | Typical `BAUD` |
-| --- | --- | --- | --- |
-| `01` | 1 | Engine (ECU) | ? |
-| `09` | 9 | Central Electric | ? |
-| `15` | 21 | Airbag | `9600` |
-| `17` | 23 | Instruments (cluster) | `10400` (often) / `9600` |
-| `19` | 25 | CAN Gateway | ? |
-| `25` | 37 | Immobilizer (immo box) | ? |
-| `35` | 53 | Central Locking | ? |
-| `37` | 55 | Navigation | ? |
-| `46` | 70 | Comfort/Convenience Module (CCM) | `9600` |
-| `56` | 86 | Radio (head unit) | `9600` |
-| `7C` | 124 | Radio (manufacturing/delco test) | `9600` |
+| Hex | Module | Typical `BAUD` |
+| --- | --- | --- |
+| `01` | Engine (ECU) | ? |
+| `09` | Central Electric | ? |
+| `15` | Airbag | `9600` |
+| `17` | Instruments (cluster) | `10400` (often) / `9600` |
+| `19` | CAN Gateway | ? |
+| `25` | Immobilizer (immo box) | ? |
+| `35` | Central Locking | ? |
+| `37` | Navigation | ? |
+| `46` | Comfort/Convenience Module (CCM) | `9600` |
+| `56` | Radio (head unit) | `9600` |
+| `7C` | Radio (manufacturing/delco test) | `9600` |
 
 Commands check this address internally and many are only meaningful for one or a
 few of these (noted per command below).
