@@ -96,8 +96,8 @@ The cable itself must be a **passive "dumb" KKL cable** (no protocol chip).
 
 | Baud | Where you'll usually find it |
 | --- | --- |
-| `10400` | Most clusters, many ECUs. **Try this first.** |
-| `9600` | Radios, CCM / central modules, airbag. |
+| `10400` | Most clusters. **Try this first.** |
+| `9600` | ECUs, Radios, CCM / central modules, airbag. |
 | `4800` | Occasionally, on older modules. |
 
 The wakeup message itself is always sent at 5 baud regardless of `BAUD`; `BAUD`
@@ -122,7 +122,7 @@ Known controller addresses used in the code:
 
 | Hex | Module | Typical `BAUD` |
 | --- | --- | --- |
-| `01` | Engine (ECU) | ? |
+| `01` | Engine (ECU) | 9600 |
 | `09` | Central Electric | ? |
 | `15` | Airbag | `9600` |
 | `17` | Instruments (cluster) | `10400` (often) / `9600` |
