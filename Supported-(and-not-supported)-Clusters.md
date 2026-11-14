@@ -41,6 +41,7 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | VW Beetle 1C | 1C0 919 xxx | Marelli M73 |
 | VW Beetle 1C | 1C0 920 xxx | Marelli M73 |
 | VW Beetle 1C | 1C0 920 801J | M73 V04 | Not supported
+| VW Beetle 1C | 1C0 920 803E | M73 V01 | Supported via DumpS12H256Eeprom command
 | VW Fox 5Z  | 5Z0 920 xxx | Marelli | [Not supported](https://github.com/gmenounos/kw1281test/issues/101)
 | VW Golf 1J | 1J0 919 xxx | VDO  |			
 | VW Golf 1J | 1J0 920 xxx | VDO  |
