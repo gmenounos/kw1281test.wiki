@@ -33,10 +33,11 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | Seat Alhambra 7M | 7M7 920 xxx | VDO |
 | Seat Cordoba 6K | 6K0 919 xxx | VDO |
 | Seat Cordoba 6K | 6K0 920 xxx | VDO |
-| Seat Ibiza 6L | 6L0 920 xxx | VDO  |
-| Seat Leon 1M | 1M0 920 xxx | VDO  |	
-| Seat Toledo 1M | 1M0 920 xxx | VDO  |
-| Seat Toledo 1M | 1M1 920 xxx | VDO  |
+| Seat Ibiza 6L | 6L0 920 xxx | VDO |
+| Seat Ibiza 6L | 6L0 920 xxx | Marelli AGD | Supported in v1.0.11+ via a CAN bus adapter (e.g. CANable)
+| Seat Leon 1M | 1M0 920 xxx | VDO |	
+| Seat Toledo 1M | 1M0 920 xxx | VDO |
+| Seat Toledo 1M | 1M1 920 xxx | VDO |
 | &#xfeff;   |
 | VW Beetle 1C | 1C0 919 xxx | Marelli M73 |
 | VW Beetle 1C | 1C0 920 xxx | Marelli M73 |
@@ -52,7 +53,7 @@ For support check VIN 7th, 8th digit. Example: wauzzz4B then it's: Audi A6 4B
 | VW Passat 3B | 3B0 920 xxx | VDO  |
 | VW Polo 6N | 6N0 920 xxx | VDO  | Supported unless car has a [6X0953257](#6X0953257) immobilizer box
 | VW Polo 9N | 6Q0 920 xxx | VDO |
-| VW Polo 9N | 6Q0 920 xxx | Marelli AGD | Not supported
+| VW Polo 9N | 6Q0 920 xxx | Marelli AGD | Supported in v1.0.11+ via a CAN bus adapter (e.g. CANable)
 | VW Polo 9N | 6QS 920 xxx | VDO |
 | VW Lupo 6E | 6E0 920 xxx | Bosch Motometer M00 |
 | VW T4 7D | 7D0 919 xxx | VDO | [VW T4 7D](#VW-T4-7D) |
